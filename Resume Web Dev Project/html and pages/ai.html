@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Wordle</title>
+  <a href="../html and pages/startbootstrap-clean-blog-gh-pages/index.html">Back to Resume</a>
+  <a href="../html and pages/scratch.html">To Star Wars</a>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 40px;
+      background: #f5f5f5;
+    }
+    h1 { margin-bottom: 20px; }
+
+    /* GRID */
+    #grid {
+      display: grid;
+      grid-template-columns: repeat(5, 60px);
+      grid-gap: 5px;
+      margin-bottom: 20px;
+    }
+    .cell {
+      width: 60px;
+      height: 60px;
+      border: 2px solid #ccc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 2em;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+    .green { background-color: #6aaa64; color: white; }
+    .yellow { background-color: #c9b458; color: white; }
+    .gray { background-color: #787c7e; color: white; }
+
+    /* KEYBOARD */
+    #keyboard {
+      margin-top: 20px;
+      width: 330px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+    .key {
+      width: 30px;
+      height: 40px;
+      border-radius: 6px;
+      background: #ddd;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-weight: bold;
+      cursor: default;
+      user-select: none;
+      text-transform: uppercase;
+    }
+    .key.green { background: #6aaa64; color: white; }
+    .key.yellow { background: #c9b458; color: white; }
+    .key.gray { background: #787c7e; color: white; }
+
+    input {
+      padding: 10px;
+      font-size: 1.2em;
+      width: 150px;
+      text-transform: uppercase;
+      text-align: center;
+    }
+    button {
+      padding: 10px 20px;
+      margin-left: 10px;
+      font-size: 1em;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Wordle</h1>
+
+  <div id="grid"></div>
+
+  <div>
+    <input type="text" id="guessInput" maxlength="5">
+    <button onclick="submitGuess()">Guess</button>
+  </div>
+
+  <p id="message"></p>
+
+  <!-- ON-SCREEN KEYBOARD -->
+  <div id="keyboard"></div>
+
+<script>
+  const words = ["apple", "brick", "crane", "dance", "eagle"];
+  const target = words[Math.floor(Math.random() * words.length)];
+
+  const grid = document.getElementById("grid");
+  const keyboard = document.getElementById("keyboard");
+  let row = 0;
+
+  // Build 6x5 grid
+  for (let i = 0; i < 30; i++) {
+    const cell = document.createElement("div");
+    cell.classList.add("cell");
+    grid.appendChild(cell);
+  }
+
+  // Keyboard letters
+  const letters = "abcdefghijklmnopqrstuvwxyz".split("");
+
+  // Build keyboard UI
+  letters.forEach(letter => {
+    const key = document.createElement("div");
+    key.classList.add("key");
+    key.id = "key-" + letter;
+    key.textContent = letter;
+    keyboard.appendChild(key);
+  });
+
+  function updateKeyboard(letter, colorClass) {
+    const key = document.getElementById("key-" + letter);
+    if (!key) return;
+
+    // Priority: green > yellow > gray
+    if (colorClass === "green") {
+      key.className = "key green";
+    } else if (colorClass === "yellow" && !key.classList.contains("green")) {
+      key.className = "key yellow";
+    } else if (
+      colorClass === "gray" &&
+      !key.classList.contains("green") &&
+      !key.classList.contains("yellow")
+    ) {
+      key.className = "key gray";
+    }
+  }
+
+  function submitGuess() {
+    const input = document.getElementById("guessInput");
+    const guess = input.value.toLowerCase();
+    const message = document.getElementById("message");
+
+    if (guess.length !== 5) {
+      message.textContent = "Please enter a 5-letter word!";
+      return;
+    }
+
+    for (let i = 0; i < 5; i++) {
+      const cell = grid.children[row * 5 + i];
+      cell.textContent = guess[i].toUpperCase();
+
+      if (guess[i] === target[i]) {
+        cell.classList.add("green");
+        updateKeyboard(guess[i], "green");
+      } else if (target.includes(guess[i])) {
+        cell.classList.add("yellow");
+        updateKeyboard(guess[i], "yellow");
+      } else {
+        cell.classList.add("gray");
+        updateKeyboard(guess[i], "gray");
+      }
+    }
+
+    if (guess === target) {
+      message.textContent = "🎉 You guessed it!";
+      input.disabled = true;
+    } else if (row === 5) {
+      message.textContent = `Game Over! The word was: ${target.toUpperCase()}`;
+      input.disabled = true;
+    } else {
+      row++;
+      message.textContent = "";
+    }
+
+    input.value = "";
+    input.focus();
+  }
+</script>
+
+</body>
+</html>
+

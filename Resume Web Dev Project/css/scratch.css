@@ -1,0 +1,86 @@
+body {
+  background-color: black;
+  background-image: url(../images/stars.jpg);
+  background-position: center;
+  color: #feda4a;
+  text-shadow: 1px 1px 2px black;
+  font-family: Arial, sans-serif;
+  padding: 20px;
+}
+h1,h2, h3 {
+  font-family: 'Orbitron', sans-serif;
+  text-align: center;
+  font-weight: 1000;
+}
+
+.duelslist {
+font-family: 'Orbitron', sans-serif;
+  text-align: center; 
+  list-style-position: inside; 
+  margin-bottom: 30px; 
+font-weight: 500px;
+font-size: 25px;
+
+}
+
+.duelsinfo {
+  margin: 15px 0; 
+  font-size: 1.4rem;
+  font-family: Arial, sans-serif;
+}
+
+ul {
+  list-style: none;           /* remove bullets */
+  padding: 0;
+  display: flex;              /* cards */
+  flex-wrap: wrap;            /* wrap to next line if needed */
+  justify-content: center;    /* center all cards */
+  gap: 20px;                  /* space between cards */
+}
+
+ul li {
+  background: rgba(0,0,0,0.6); /* slightly transparent black */
+  border: 2px solid #ffd700;   /* yellow border */
+  border-radius: 10px;          /* rounded corners */
+  padding: 15px;
+  width: 200px;                 /* fixed width for consistency */
+  text-align: center;
+  box-shadow: 0 0 10px #ffd700; /* subtle glow effect */
+  transition: transform 0.3s, box-shadow 0.3s; /* smooth hover effects */
+}
+
+ul li:hover {
+  transform: scale(1.05);        /* zoom slightly on hover */
+  box-shadow: 0 0 20px #ffd700; /* glow more on hover */
+}
+
+ul li img {
+  display: block;
+  margin: 10px auto;
+  border-radius: 5px;
+}
+
+.video-container {
+  display: flex;
+  justify-content: center;
+  margin: 40px 0;
+}
+
+.video-container iframe {
+  border: 3px solid #ffd700;
+  box-shadow: 0 0 20px #ffd700;
+  border-radius: 12px;
+}
+
+.anchor-button {
+border: 3px solid #ffd700;
+  box-shadow: 0 0 20px #ffd700;
+  border-radius: 12px;
+  color:#ffd700;
+}
+
+.anchor-button:hover {
+    background-color:purple;
+}
+
+
